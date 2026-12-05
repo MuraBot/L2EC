@@ -1,0 +1,27 @@
+{
+  "name": "l2ec",
+  "version": "0.1.0-a.1",
+  "description": "Agent-native, low-prose project workflow: fast alignment, throwaway prototypes, executable verification, Taste Gate, and Fusion-aware execution.",
+  "entry": "SKILL.md",
+  "playbooks": [
+    "playbooks/1-align.md",
+    "playbooks/2-build.md",
+    "playbooks/3-gate.md",
+    "playbooks/4-correct.md"
+  ],
+  "skills": [
+    "skills/grill/SKILL.md",
+    "skills/to-decision/SKILL.md",
+    "skills/to-spec/SKILL.md",
+    "skills/prototype-arena/SKILL.md",
+    "skills/taste-gate/SKILL.md",
+    "skills/correct/SKILL.md",
+    "skills/ketchup/SKILL.md",
+    "skills/bro/SKILL.md",
+    "skills/reflect/SKILL.md",
+    "skills/tune-mode/SKILL.md"
+  ],
+  "addons": [
+    "addons/show-me-your-work/SKILL.md"
+  ]
+}
