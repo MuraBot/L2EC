@@ -1,0 +1,5 @@
+interface:
+  display_name: "Tune Mode"
+  short_description: "Capture recurring user preferences and workflow pace into L2EC"
+policy:
+  allow_implicit_invocation: false

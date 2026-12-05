@@ -1,16 +1,16 @@
-# L2EC 减法 Eval 记录
+# L2EC Subtraction Evals
 
-遵循「加之前先减」与实证原则：留在技能里的每一段文字都必须证明它带来正向收益，否则删除。
+Subtract before adding. Every instruction in L2EC must earn its load through measurable gains; otherwise delete it.
 
-## 每次变更前过两道门
+## Two Gates Before Any Edit
 
-1. **No-op 检验**：删掉这条规则，当前的强模型真的会做错吗？如果不会，整句删。
-2. **最高层级检验**：能用代码、类型、lint、测试或脚本卡住吗？能就不写文字。
+1. **No-op test**: Remove the sentence—does a frontier model actually fail without it? If not, delete the whole sentence.
+2. **Highest-level test**: Can code, types, lint, a test, or a script enforce this instead? If yes, enforce it there, not in prose.
 
-## 定期瘦身节奏
+## Periodic Pruning Log
 
-每用 L2EC 完成 2~3 个真实项目，跑一次 `skills/reflect/SKILL.md` 并记录下方对比：
+After every 2–3 real projects, run `../skills/reflect/SKILL.md` and record outcomes here:
 
-| 日期 | 实验/项目 | 对比方案 | 交付分 | 作品分 | 打断次数 | 结论（保留 / 删除） |
+| Date | Project / Eval | Variants Compared | Delivery | Craft | Interrupts | Verdict (Keep / Cut) |
 |---|---|---|---|---|---|---|
-| （待填） | | | | | | |
+| (pending) | | | | | | |

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Prototype Arena"
+  short_description: "Build fast throwaway logic/UI prototypes or run an arena"
+policy:
+  allow_implicit_invocation: false

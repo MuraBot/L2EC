@@ -1,0 +1,5 @@
+interface:
+  display_name: "Taste Gate"
+  short_description: "Score Delivery vs Craft and challenge direction"
+policy:
+  allow_implicit_invocation: false

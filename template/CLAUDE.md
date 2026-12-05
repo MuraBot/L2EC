@@ -1,1 +1,1 @@
-请先阅读同目录下的 [AGENTS.md](AGENTS.md)，所有本项目约束、验收命令与长期偏好均以该文件为唯一来源。
+Read [AGENTS.md](AGENTS.md) first; it is the single source of truth for this project's commands, verification, and persistent preferences.

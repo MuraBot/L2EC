@@ -8,8 +8,11 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SKILLS_DIR = ROOT / "skills"
+ROUTER_DIR = SKILLS_DIR / "l2ec"
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?$")
-REF_PATH_RE = re.compile(r"`((?:playbooks|skills|addons|tools)/[A-Za-z0-9._/-]+)`")
+SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+REL_REF_RE = re.compile(r"`((?:\.\./|\./)[A-Za-z0-9._/-]+)`")
 
 
 def _parse_frontmatter(path: Path) -> dict[str, str]:
@@ -37,48 +40,59 @@ class TestL2ECStructure(unittest.TestCase):
         manifest = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["name"], "l2ec")
         self.assertRegex(manifest["version"], SEMVER_RE)
-        listed = [manifest["entry"], *manifest["playbooks"], *manifest["skills"], *manifest["addons"]]
+        listed = [manifest["entry"], *manifest["playbooks"], *manifest["skills"]]
         for rel in listed:
             self.assertTrue((ROOT / rel).is_file(), f"Missing manifest path: {rel}")
 
-    def test_all_markdown_links_and_skill_refs_resolve(self) -> None:
-        docs = [ROOT / "SKILL.md", *sorted((ROOT / "playbooks").glob("*.md")), *sorted((ROOT / "skills").glob("*/SKILL.md"))]
+        actual_skills = sorted(p.relative_to(ROOT).as_posix() for p in SKILLS_DIR.glob("*/SKILL.md"))
+        self.assertEqual(sorted(manifest["skills"]), actual_skills)
+
+    def test_all_relative_references_resolve(self) -> None:
+        docs = [
+            *sorted(SKILLS_DIR.glob("*/SKILL.md")),
+            *sorted((ROUTER_DIR / "playbooks").glob("*.md")),
+            ROOT / "evals" / "README.md",
+        ]
         for doc in docs:
             text = doc.read_text(encoding="utf-8")
-            for match in REF_PATH_RE.finditer(text):
+            for match in REL_REF_RE.finditer(text):
                 rel = match.group(1)
+                resolved = (doc.parent / rel).resolve()
                 self.assertTrue(
-                    (ROOT / rel).exists(),
-                    f"{doc.relative_to(ROOT)} references missing path `{rel}`",
+                    resolved.exists(),
+                    f"{doc.relative_to(ROOT)} references missing path `{rel}` -> {resolved}",
                 )
 
-    def test_lazy_skills_have_disable_model_invocation(self) -> None:
-        root_fm = _parse_frontmatter(ROOT / "SKILL.md")
-        self.assertEqual(root_fm.get("name"), "l2ec")
-        self.assertTrue(root_fm.get("description"))
+    def test_skills_frontmatter_and_codex_lazy_guards(self) -> None:
+        router_fm = _parse_frontmatter(ROUTER_DIR / "SKILL.md")
+        self.assertEqual(router_fm.get("name"), "l2ec")
+        self.assertTrue(router_fm.get("description"))
 
-        lazy_files = [*sorted((ROOT / "skills").glob("*/SKILL.md")), *sorted((ROOT / "addons").glob("*/SKILL.md"))]
-        self.assertEqual(len(lazy_files), 11, "Expected 10 skills + 1 optional addon")
+        lazy_files = sorted(p for p in SKILLS_DIR.glob("*/SKILL.md") if p.parent.name != "l2ec")
+        self.assertEqual(len(lazy_files), 11, "Expected 11 lazy skills alongside l2ec router")
+
         for skill_md in lazy_files:
             fm = _parse_frontmatter(skill_md)
-            self.assertEqual(
-                fm.get("name"),
-                skill_md.parent.name,
-                f"Skill name mismatch in {skill_md.relative_to(ROOT)}",
-            )
+            slug = skill_md.parent.name
+            self.assertRegex(slug, SKILL_NAME_RE)
+            self.assertEqual(fm.get("name"), slug, f"Skill name mismatch in {skill_md.relative_to(ROOT)}")
             self.assertTrue(fm.get("description"), f"Empty description in {skill_md.relative_to(ROOT)}")
             self.assertEqual(
                 fm.get("disable-model-invocation"),
                 "true",
-                f"{skill_md.relative_to(ROOT)} must default to lazy loading (disable-model-invocation: true)",
+                f"{skill_md.relative_to(ROOT)} must set disable-model-invocation: true",
             )
+            openai_yaml = skill_md.parent / "agents" / "openai.yaml"
+            self.assertTrue(openai_yaml.is_file(), f"Missing Codex guard: {openai_yaml.relative_to(ROOT)}")
+            yaml_text = openai_yaml.read_text(encoding="utf-8")
+            self.assertIn("allow_implicit_invocation: false", yaml_text)
 
     def test_lean_file_sizes_and_single_source_template(self) -> None:
-        self.assertLessEqual(len((ROOT / "SKILL.md").read_text(encoding="utf-8").splitlines()), 90)
-        for pb in (ROOT / "playbooks").glob("*.md"):
+        self.assertLessEqual(len((ROUTER_DIR / "SKILL.md").read_text(encoding="utf-8").splitlines()), 90)
+        for pb in (ROUTER_DIR / "playbooks").glob("*.md"):
             lines = len(pb.read_text(encoding="utf-8").splitlines())
             self.assertLessEqual(lines, 80, f"{pb.name} bloated to {lines} lines")
-        for sk in (ROOT / "skills").glob("*/SKILL.md"):
+        for sk in SKILLS_DIR.glob("*/SKILL.md"):
             lines = len(sk.read_text(encoding="utf-8").splitlines())
             self.assertLessEqual(lines, 80, f"{sk.parent.name}/SKILL.md bloated to {lines} lines")
 
@@ -88,25 +102,20 @@ class TestL2ECStructure(unittest.TestCase):
         self.assertLessEqual(len(tpl_claude), 5)
         self.assertIn("AGENTS.md", "\n".join(tpl_claude))
 
-    def test_no_utf8_bom_in_repo_files(self) -> None:
-        for ext in ("*.py", "*.md", "*.json", "*.tsv"):
+    def test_no_utf8_bom_or_machine_paths(self) -> None:
+        win_abs = re.compile(r"[A-Za-z]:\\")
+        for ext in ("*.py", "*.md", "*.json", "*.tsv", "*.yaml"):
             for path in ROOT.rglob(ext):
                 if ".git" in path.parts or "__pycache__" in path.parts:
                     continue
                 raw = path.read_bytes()
                 self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"Unexpected UTF-8 BOM in {path.relative_to(ROOT)}")
-
-    def test_no_machine_specific_windows_paths(self) -> None:
-        win_abs = re.compile(r"[A-Za-z]:\\")
-        for ext in ("*.md", "*.json"):
-            for path in ROOT.rglob(ext):
-                if ".git" in path.parts:
-                    continue
-                text = path.read_text(encoding="utf-8")
-                self.assertIsNone(
-                    win_abs.search(text),
-                    f"Machine-specific Windows path found in {path.relative_to(ROOT)}",
-                )
+                if path.suffix in (".md", ".json", ".yaml"):
+                    text = raw.decode("utf-8")
+                    self.assertIsNone(
+                        win_abs.search(text),
+                        f"Machine-specific Windows path found in {path.relative_to(ROOT)}",
+                    )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,5 @@
+interface:
+  display_name: "To Decision"
+  short_description: "Synthesize alignment into a temporary ticket and route preferences"
+policy:
+  allow_implicit_invocation: false

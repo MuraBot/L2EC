@@ -12,8 +12,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-KETCHUP_PY = ROOT / "tools" / "ketchup.py"
-sys.path.insert(0, str(ROOT / "tools"))
+KETCHUP_DIR = ROOT / "skills" / "ketchup" / "scripts"
+KETCHUP_PY = KETCHUP_DIR / "ketchup.py"
+sys.path.insert(0, str(KETCHUP_DIR))
 import ketchup  # noqa: E402
 
 
@@ -30,7 +31,7 @@ def _git(cwd: Path, *args: str) -> None:
 
 
 class TestKetchup(unittest.TestCase):
-    def test_collects_git_l2ec_fusion_and_screenshots(self) -> None:
+    def test_collects_git_l2ec_and_screenshots(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
             _git(repo, "init")
@@ -52,15 +53,6 @@ class TestKetchup(unittest.TestCase):
                 encoding="utf-8",
             )
             (l2ec_dir / "adr" / "D001-use-polling.md").write_text("# Polling\nGateway drops WS.\n", encoding="utf-8")
-
-            # Add fusion config
-            fusion_dir = repo / "fusion"
-            fusion_dir.mkdir()
-            (fusion_dir / "local.json").write_text(
-                json.dumps({"enabled": True, "sidekick": {"model": "gpt-6-luna"}}),
-                encoding="utf-8",
-            )
-            (fusion_dir / "decisions.md").write_text("- Keep UI minimal\n\n- Prefer stdlib\n", encoding="utf-8")
 
             # Add screenshots (one inside node_modules that must be skipped)
             shots = repo / "shots"
@@ -90,16 +82,10 @@ class TestKetchup(unittest.TestCase):
             self.assertEqual(data["l2ec"]["todo"], 2)
             self.assertEqual(data["l2ec"]["adrs"], ["D001-use-polling.md"])
 
-            self.assertTrue(data["fusion"]["present"])
-            self.assertTrue(data["fusion"]["enabled"])
-            self.assertEqual(data["fusion"]["sidekick_model"], "gpt-6-luna")
-            self.assertEqual(data["fusion"]["decisions_nonempty_lines"], 2)
-
             self.assertEqual(data["recent_screenshots"], ["shots/new.png", "shots/old.png"])
 
             md = ketchup.render_markdown(data)
             self.assertIn("Ship audio mixer", md)
-            self.assertIn("Status: **ON**", md)
             self.assertIn("shots/new.png", md)
 
     def test_unborn_git_repo_detected_gracefully(self) -> None:

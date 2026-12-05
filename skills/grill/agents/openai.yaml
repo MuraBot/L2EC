@@ -1,0 +1,5 @@
+interface:
+  display_name: "Grill"
+  short_description: "Relentless design-tree interview to clear assumptions"
+policy:
+  allow_implicit_invocation: false

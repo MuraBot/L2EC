@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ketchup"
+  short_description: "Sub-second project catch-up with plain summary and screenshots"
+policy:
+  allow_implicit_invocation: false

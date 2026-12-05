@@ -1,9 +1,9 @@
-# <项目名>
+# <Project Name>
 
-（一句话说明这个项目做什么、给谁用。）
+One-sentence description of what this project does and who it is for.
 
-## 快速开始
+## Quick Start
 
 ```powershell
-# 启动或运行验证命令
+# Launch or run verification command
 ```

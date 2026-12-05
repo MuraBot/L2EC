@@ -118,37 +118,6 @@ def _collect_l2ec(root: Path) -> dict:
     return info
 
 
-def _collect_fusion(root: Path) -> dict:
-    local_file = root / "fusion" / "local.json"
-    config_file = root / "fusion" / "config.json"
-    if not local_file.is_file() and not config_file.is_file():
-        return {"present": False, "enabled": False}
-
-    enabled = False
-    model = None
-    if local_file.is_file():
-        try:
-            local = json.loads(local_file.read_text(encoding="utf-8"))
-            enabled = bool(local.get("enabled"))
-            sidekick = local.get("sidekick") or {}
-            model = sidekick.get("model") or local.get("model")
-        except (ValueError, OSError):
-            pass
-
-    decisions_file = root / "fusion" / "decisions.md"
-    decisions_lines = 0
-    if decisions_file.is_file():
-        decisions_lines = len(
-            [ln for ln in decisions_file.read_text(encoding="utf-8", errors="replace").splitlines() if ln.strip()]
-        )
-    return {
-        "present": True,
-        "enabled": enabled,
-        "sidekick_model": model,
-        "decisions_nonempty_lines": decisions_lines,
-    }
-
-
 def _collect_screenshots(root: Path, limit: int) -> list[str]:
     if limit <= 0:
         return []
@@ -175,7 +144,6 @@ def collect(root: Path, commits_limit: int = 8, screenshots_limit: int = 5) -> d
         "root": str(root),
         "git": _collect_git(root, commits_limit),
         "l2ec": _collect_l2ec(root),
-        "fusion": _collect_fusion(root),
         "recent_screenshots": _collect_screenshots(root, screenshots_limit),
     }
 
@@ -205,12 +173,6 @@ def render_markdown(data: dict) -> str:
     else:
         lines.append("- Active `.l2ec/current.md`: none")
     lines.append(f"- ADRs: {', '.join(l2ec['adrs']) if l2ec['adrs'] else 'none'}")
-
-    fusion = data["fusion"]
-    if fusion["present"]:
-        state = "ON" if fusion["enabled"] else "OFF"
-        model_part = f" | sidekick `{fusion['sidekick_model']}`" if fusion.get("sidekick_model") else ""
-        lines.append(f"\n## lyfusion\n- Status: **{state}**{model_part} | `fusion/decisions.md` lines: `{fusion['decisions_nonempty_lines']}`")
 
     shots = data["recent_screenshots"]
     if shots:

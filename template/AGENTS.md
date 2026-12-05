@@ -1,20 +1,19 @@
-# <项目名>
+# <Project Name>
 
-> 一句话说明：这个项目是什么、给谁用。遵循 L2EC 工作流；若项目启用了 `lyfusion`，单任务执行与审查以 `lyfusion` 为准。
+> One-sentence summary: what this project is and who uses it. Follows the L2EC workflow.
 
 ## Run & Verify
 
-- 启动：`<启动命令>`
-- 验证：`<一条命令跑完测试 / lint / .l2ec/verify/>`
+- Start: `<launch command>`
+- Verify: `<single command running tests, lint, and .l2ec/verify/>`
 
 ## Preferences
 
-> 仅记录跨多轮生效、且代码/类型/lint 表达不出来的长期用户偏好（硬上限 ≤ 10 条，每条 1 行）。
-> 一旦某条偏好能被架构、类型、lint 或测试自动卡死，立刻从这里删除。
-> 开启 `lyfusion` 时，此处只写一行 `见 fusion/decisions.md`，绝不双写。
+> Record only persistent cross-round user preferences invisible in code, types, or lint (max 10 lines, 1 line each).
+> Delete any line the moment architecture, types, lint, or tests enforce it automatically.
 
-- （示例：优先成熟现成库，不造轮子）
+- (Example: Prefer mature off-the-shelf libraries over custom reimplementations.)
 
 ## Architecture Whys (ADR)
 
-> 仅在同时满足「难撤回 + 反直觉 + 有权衡」时按需在 `.l2ec/adr/` 记 1~3 句唯一编号记录（`D001`…）；过时直接删除旧条，不留 `Status`。开 `lyfusion` 时直接并入 `fusion/decisions.md`。
+> Create `.l2ec/adr/D001-slug.md` (1–3 sentences, unique incrementing ID, no `Status`) only when all three hold: hard to reverse, surprising without context, and real trade-off. Delete superseded ADRs immediately.

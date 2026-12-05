@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LOG_DIR = ROOT / "addons" / "show-me-your-work"
+LOG_DIR = ROOT / "skills" / "show-me-your-work" / "scripts"
 LOG_PY = LOG_DIR / "log.py"
 sys.path.insert(0, str(LOG_DIR))
 import log as worklog  # noqa: E402
