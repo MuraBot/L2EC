@@ -55,11 +55,11 @@ L2EC/
 │   ├── reframe/              # 拆清问题、联网查行话与相邻领域类比
 │   ├── sharpen/              # 4 道专家深度追问 + 实验与偏好分流的提示词重写
 │   ├── grill/                # 内置设计树 + 前沿层追问
-│   ├── to-decision/          # 默认当期临时工单 + 偏好/ADR 三分流
+│   ├── to-decision/          # 默认当期临时工单、偏好上限与唯一编号 ADR
 │   ├── to-spec/              # 正式细化规格出口
 │   ├── prototype-arena/      # 双分支可抛弃原型 + 多方案赛马
 │   ├── taste-gate/           # 体验目标、交付分 vs 作品分、反向挑战
-│   ├── correct/              # 5 层防错阶梯 + 唯一编号 ADR 删除制
+│   ├── correct/              # 5 层防错阶梯 + 红灯实证与规则退役
 │   ├── ketchup/              # 自带 scripts/ketchup.py，0.5 秒出补课快照
 │   ├── bro/                  # 按需零黑话大白话翻译
 │   ├── reflect/              # 复盘改进 L2EC 本体 + 6 个月漏斗 + 清理 no-op

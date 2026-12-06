@@ -54,11 +54,11 @@ L2EC/
 │   ├── reframe/              # Disambiguate problem, research expert terms & neighboring fields
 │   ├── sharpen/              # 4 expert-depth questions + experiment-vs-preference prompt rewrite
 │   ├── grill/                # Built-in design-tree & frontier interview
-│   ├── to-decision/          # Default temporary ticket + preference/ADR router
+│   ├── to-decision/          # Default temporary ticket, preference cap & unique-ID ADRs
 │   ├── to-spec/              # Formal specification exit
 │   ├── prototype-arena/      # Throwaway logic/UI prototypes & multi-approach arena
 │   ├── taste-gate/           # Delivery vs Craft scoring & candid counter-argument
-│   ├── correct/              # 5-layer mistake ladder & unique-ID ADR governance
+│   ├── correct/              # 5-layer mistake ladder & red-proof regression checks
 │   ├── ketchup/              # Sub-second snapshot via scripts/ketchup.py
 │   ├── bro/                  # On-demand zero-jargon translator
 │   ├── reflect/              # Post-task 6-month lesson filter & no-op pruner

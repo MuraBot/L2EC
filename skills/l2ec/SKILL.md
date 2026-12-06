@@ -30,13 +30,13 @@ For clear changes under 30 minutes, skip `grill`, temporary tickets, and ADRs:
 | Unfamiliar domain or missing expert vocabulary / neighboring solutions | `../reframe/SKILL.md` |
 | Need deeper expert-level prompt, primary sources, and experiment-vs-preference split | `../sharpen/SKILL.md` |
 | Complex, multi-branch design with unstated assumptions | `../grill/SKILL.md` |
-| Alignment done; lock temporary ticket & route persistent preferences (default) | `../to-decision/SKILL.md` |
+| Alignment done; lock temporary ticket, preferences & unique ADRs (default) | `../to-decision/SKILL.md` |
 | Need a formal specification for external review or an issue tracker | `../to-spec/SKILL.md` |
 | Unsure about logic state or UI feel; test with throwaway prototypes or arena | `../prototype-arena/SKILL.md` |
 | Set up/sync `.l2ec/verify/` and build in verifiable vertical slices | `./playbooks/2-build.md` |
 | Milestone ship: adversarial review, Taste Gate, close ticket, clean repo | `./playbooks/3-gate.md` |
 | Run Taste Gate standalone (Delivery vs Craft score + counter-argument) | `../taste-gate/SKILL.md` |
-| Diagnose root cause, enforce 5-layer fix, manage unique ADRs | `./playbooks/4-correct.md` (or `../correct/SKILL.md`) |
+| Diagnose root cause, enforce 5-layer fix, retire redundant prose | `./playbooks/4-correct.md` (or `../correct/SKILL.md`) |
 | Catch up after time away with plain summary + screenshots | `../ketchup/SKILL.md` |
 | Previous reply had too much jargon; re-pitch in plain language | `../bro/SKILL.md` |
 | Post-task reflection to improve L2EC and prune no-ops | `../reflect/SKILL.md` |

@@ -37,10 +37,10 @@ Delete/close once automated verification turns green and the user passes playtes
 ```
 
 ### B. New Persistent User Preferences → `AGENTS.md` (`## Preferences`)
-Record only cross-round user tastes or boundaries invisible in code/types/lint (max 10 lines, 1 positive imperative line each). Keep workspace-wide conventions in the workspace root `AGENTS.md`; never copy them into project files.
+Record only cross-round tastes or boundaries invisible in code/types/lint (hard cap 10 lines, 1 positive imperative line each; replace conflicting lines, and evict or promote to lint/tests before adding). Never copy workspace-root `AGENTS.md` rules into project files.
 
 ### C. Qualifying Architectural Whys → `.l2ec/adr/D001-slug.md` (Rare)
-Only when all 3 hold (**hard to reverse**, **surprising without context**, **real trade-off**), write 1–3 sentences under the next unique ID per `../l2ec/playbooks/4-correct.md`. Delete superseded ADRs immediately; omit `Status`.
+Only when all 3 hold (**hard to reverse**, **surprising without context**, **real trade-off**), lazily write 1–3 sentences (no `Status` field) at `.l2ec/adr/D<next>-slug.md`, where `next = max(existing files, git log history) + 1` (never reuse deleted IDs; leave gaps). When superseded, note the dropped option in the new ADR and delete the old file immediately.
 
 ## Done Criterion
 
