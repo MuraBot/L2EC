@@ -82,6 +82,17 @@ python -m unittest discover -s tests -v
 
 仅需 Python 3 标准库，无第三方依赖。
 
+## 借鉴来源与致谢
+
+L2EC 深度借鉴了以下两套开源 Agent 技能体系的核心思想，并按低散文、少跳转的原则做了重组与精简：
+
+- **[pstack](https://github.com/cursor/plugins/tree/main/pstack)**（作者 Lauren Tan `@poteto`；独立镜像 [backnotprop/pstack](https://github.com/backnotprop/pstack)，其中 `bro` 技能原出自 [backnotprop/bro](https://github.com/backnotprop/bro)）：
+  - 懒加载的 `skills/<name>/SKILL.md` 目录组织（`disable-model-invocation: true` + Codex `agents/openai.yaml` 护栏）、*“No is an acceptable answer”* 坦诚协作原则，以及紧致祈使句提示词写法。
+  - 借鉴与化用的技能及理念：`correct`（5 层防错阶梯 + 红灯实证）、`ketchup`、`bro`、`reflect`（6 个月过滤漏斗 + 审批流）、`tune-mode`（化用自 `automate-me`）、`show-me-your-work`（追加式 TSV + 指针式证据）、`arena`、融入 `1-align` 的 `reframe` / `sharpen` / `in-your-own-words`、项目专属验收思路（`.l2ec/verify/`），以及多项核心工程原则（*Attack the Premise*、*Subtract Before You Add*、*Laziness Protocol*、*Type System Discipline*、*Test Behavior Not Implementation*、*Guard the Context Window*、*Build the Lever*、*Experience First*、*Redesign from First Principles*）。
+- **[mattpocock/skills](https://github.com/mattpocock/skills)**（作者 Matt Pocock `@mattpocockuk`）：
+  - 借鉴与化用的技能及理念：`grill`（设计树 + 前沿层追问 + 后台子 Agent 查事实，源自 `grill-me` / `grilling`）、`to-spec`（最高且最少的测试接缝 Seam、禁写易腐化文件路径、原型验证片段例外、临时工单生命周期）、双分支可抛弃原型与废分支归档（源自 `prototype`）、满足 3 条门槛的极简 ADR 与直接删除制（无 `Status` 栏，源自 `domain-modeling` / `ADR-FORMAT.md`），以及 `writing-for-agents` 中的技能写作心法（按序列拆分防抢跑、Leading words、清理 no-ops）。
+- **L2EC 自身整合与扩展**：将高频原则内联进 1 个极薄路由 + 4 张阶段隔离作战卡以消除多余工具调用税；`to-decision`（按寿命分流当期临时工单、受上限约束的 `AGENTS.md` 长期偏好与唯一递增编号 ADR）；0 token 聚合脚本 `scripts/ketchup.py`；以及 **Taste Gate**（`taste-gate`：体验目标 + 交付分 vs 作品分 + 反对当前方向的最强理由）。
+
 ## 许可证
 
 [MIT](LICENSE)
