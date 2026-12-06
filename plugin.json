@@ -1,26 +1,12 @@
 {
   "name": "l2ec",
+  "displayName": "L2EC",
   "version": "0.1.0-a.1",
   "description": "Agent-native, low-prose project workflow: fast alignment, built-in grilling, throwaway prototypes, executable verification, and Taste Gate.",
-  "entry": "skills/l2ec/SKILL.md",
-  "playbooks": [
-    "skills/l2ec/playbooks/1-align.md",
-    "skills/l2ec/playbooks/2-build.md",
-    "skills/l2ec/playbooks/3-gate.md",
-    "skills/l2ec/playbooks/4-correct.md"
-  ],
-  "skills": [
-    "skills/l2ec/SKILL.md",
-    "skills/grill/SKILL.md",
-    "skills/to-decision/SKILL.md",
-    "skills/to-spec/SKILL.md",
-    "skills/prototype-arena/SKILL.md",
-    "skills/taste-gate/SKILL.md",
-    "skills/correct/SKILL.md",
-    "skills/ketchup/SKILL.md",
-    "skills/bro/SKILL.md",
-    "skills/reflect/SKILL.md",
-    "skills/tune-mode/SKILL.md",
-    "skills/show-me-your-work/SKILL.md"
+  "repository": "https://github.com/MuraBot/L2EC",
+  "suggestedPrompts": [
+    "Align this new project idea with L2EC before writing code",
+    "Run /grill on my design, then lock the active ticket with /to-decision",
+    "Run /ketchup to summarize recent progress and decisions waiting on me"
   ]
 }

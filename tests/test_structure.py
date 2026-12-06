@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -13,6 +15,18 @@ ROUTER_DIR = SKILLS_DIR / "l2ec"
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?$")
 SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REL_REF_RE = re.compile(r"`((?:\.\./|\./)[A-Za-z0-9._/-]+)`")
+ALLOWED_PLUGIN_KEYS = {
+    "name",
+    "displayName",
+    "version",
+    "description",
+    "logo",
+    "suggestedPrompts",
+    "author",
+    "homepage",
+    "repository",
+    "disabled",
+}
 
 
 def _parse_frontmatter(path: Path) -> dict[str, str]:
@@ -38,14 +52,39 @@ def _parse_frontmatter(path: Path) -> dict[str, str]:
 class TestL2ECStructure(unittest.TestCase):
     def test_plugin_manifest_and_referenced_files_exist(self) -> None:
         manifest = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
+        unknown = sorted(set(manifest) - ALLOWED_PLUGIN_KEYS)
+        self.assertEqual(
+            unknown,
+            [],
+            f"plugin.json has unsupported top-level fields (dropped by agy loader): {unknown}",
+        )
         self.assertEqual(manifest["name"], "l2ec")
         self.assertRegex(manifest["version"], SEMVER_RE)
-        listed = [manifest["entry"], *manifest["playbooks"], *manifest["skills"]]
-        for rel in listed:
-            self.assertTrue((ROOT / rel).is_file(), f"Missing manifest path: {rel}")
+        self.assertTrue(manifest.get("description"))
+        prompts = manifest.get("suggestedPrompts", [])
+        self.assertLessEqual(len(prompts), 3, "suggestedPrompts should have at most 3 entries")
+        self.assertTrue((ROUTER_DIR / "SKILL.md").is_file())
+        self.assertEqual(
+            sorted(p.name for p in (ROUTER_DIR / "playbooks").glob("*.md")),
+            ["1-align.md", "2-build.md", "3-gate.md", "4-correct.md"],
+        )
+        actual_skills = sorted(p.parent.name for p in SKILLS_DIR.glob("*/SKILL.md"))
+        self.assertEqual(len(actual_skills), 12)
 
-        actual_skills = sorted(p.relative_to(ROOT).as_posix() for p in SKILLS_DIR.glob("*/SKILL.md"))
-        self.assertEqual(sorted(manifest["skills"]), actual_skills)
+    def test_agy_plugin_validate_strict_if_installed(self) -> None:
+        agy = shutil.which("agy")
+        if not agy:
+            self.skipTest("agy CLI not installed in this environment")
+        res = subprocess.run(
+            [agy, "plugin", "validate", str(ROOT), "--strict"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=30,
+            check=False,
+        )
+        self.assertEqual(res.returncode, 0, f"agy plugin validate --strict failed:\n{res.stdout}\n{res.stderr}")
 
     def test_all_relative_references_resolve(self) -> None:
         docs = [
