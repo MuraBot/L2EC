@@ -1,0 +1,5 @@
+interface:
+  display_name: "Reframe"
+  short_description: "Teach expert vocabulary and neighboring-field terms, then rewrite the goal"
+policy:
+  allow_implicit_invocation: false

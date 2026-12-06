@@ -16,7 +16,7 @@
 
 ---
 
-- **1 个极薄常驻总控**（`skills/l2ec/SKILL.md`）+ **4 张阶段隔离作战卡** + **11 个懒加载单兵技能**（全员配置 `disable-model-invocation: true` 与 Codex `agents/openai.yaml`，平时 0 上下文占用）。
+- **1 个极薄常驻总控**（`skills/l2ec/SKILL.md`）+ **4 张阶段隔离作战卡** + **13 个懒加载单兵技能**（全员配置 `disable-model-invocation: true` 与 Codex `agents/openai.yaml`，平时 0 上下文占用）。
 - **零 Markdown 格式警察**：不查句长和公文模板，把自动化火力投入项目专属验收（`.l2ec/verify/`）与随技能共置的确定性脚本（`ketchup.py`、`log.py`）。
 - **内置品味把关（Taste Gate）**：工程验收保证「做对了」（**交付分**），真实试玩保证「做得好」（**作品分**）。
 - **英文指令体 + 中文触发词**：内部规则以精炼英文祈使句写就，省 token 且跨模型遵循更稳；每个技能的 `description` 保留中文触发短语，平时直接用中文沟通即可精准调用。
@@ -35,13 +35,13 @@ npx skills add MuraBot/L2EC
 
 **可独立使用**（单个目录拎走即用，不依赖其他技能）：
 
-`bro`、`ketchup`、`prototype-arena`、`taste-gate`、`show-me-your-work`、`reflect`
+`reframe`、`sharpen`、`bro`、`ketchup`、`prototype-arena`、`taste-gate`、`show-me-your-work`、`reflect`
 
 **组合使用**（成套安装发挥完整工作流）：
 
 | 技能 | 建议搭配 |
 |---|---|
-| `l2ec` | `grill`、`to-decision`、`to-spec`、`prototype-arena`、`taste-gate`、`correct`、`ketchup`、`bro`、`reflect`、`tune-mode`、`show-me-your-work` |
+| `l2ec` | `reframe`、`sharpen`、`grill`、`to-decision`、`to-spec`、`prototype-arena`、`taste-gate`、`correct`、`ketchup`、`bro`、`reflect`、`tune-mode`、`show-me-your-work` |
 | `grill` | `to-decision`、`to-spec`、`prototype-arena` |
 | `to-spec` | `to-decision` |
 | `to-decision` / `correct` / `tune-mode` | `l2ec` |
@@ -52,6 +52,8 @@ npx skills add MuraBot/L2EC
 L2EC/
 ├── skills/
 │   ├── l2ec/                 # 常驻极薄路由 + 4 张阶段作战卡（1-align ~ 4-correct）
+│   ├── reframe/              # 拆清问题、联网查行话与相邻领域类比
+│   ├── sharpen/              # 4 道专家深度追问 + 实验与偏好分流的提示词重写
 │   ├── grill/                # 内置设计树 + 前沿层追问
 │   ├── to-decision/          # 默认当期临时工单 + 偏好/ADR 三分流
 │   ├── to-spec/              # 正式细化规格出口
@@ -88,7 +90,7 @@ L2EC 深度借鉴了以下两套开源 Agent 技能体系的核心思想，并�
 
 - **[pstack](https://github.com/cursor/plugins/tree/main/pstack)**（作者 Lauren Tan `@poteto`；独立镜像 [backnotprop/pstack](https://github.com/backnotprop/pstack)，其中 `bro` 技能原出自 [backnotprop/bro](https://github.com/backnotprop/bro)）：
   - 懒加载的 `skills/<name>/SKILL.md` 目录组织（`disable-model-invocation: true` + Codex `agents/openai.yaml` 护栏）、*“No is an acceptable answer”* 坦诚协作原则，以及紧致祈使句提示词写法。
-  - 借鉴与化用的技能及理念：`correct`（5 层防错阶梯 + 红灯实证）、`ketchup`、`bro`、`reflect`（6 个月过滤漏斗 + 审批流）、`tune-mode`（化用自 `automate-me`）、`show-me-your-work`（追加式 TSV + 指针式证据）、`arena`、融入 `1-align` 的 `reframe` / `sharpen` / `in-your-own-words`、项目专属验收思路（`.l2ec/verify/`），以及多项核心工程原则（*Attack the Premise*、*Subtract Before You Add*、*Laziness Protocol*、*Type System Discipline*、*Test Behavior Not Implementation*、*Guard the Context Window*、*Build the Lever*、*Experience First*、*Redesign from First Principles*）。
+  - 借鉴与化用的技能及理念：`reframe`、`sharpen`、`correct`（5 层防错阶梯 + 红灯实证）、`ketchup`、`bro`、`reflect`（6 个月过滤漏斗 + 审批流）、`tune-mode`（化用自 `automate-me`）、`show-me-your-work`（追加式 TSV + 指针式证据）、`arena`、融入 `1-align` 的 `in-your-own-words`、项目专属验收思路（`.l2ec/verify/`），以及多项核心工程原则（*Attack the Premise*、*Subtract Before You Add*、*Laziness Protocol*、*Type System Discipline*、*Test Behavior Not Implementation*、*Guard the Context Window*、*Build the Lever*、*Experience First*、*Redesign from First Principles*）。
 - **[mattpocock/skills](https://github.com/mattpocock/skills)**（作者 Matt Pocock `@mattpocockuk`）：
   - 借鉴与化用的技能及理念：`grill`（设计树 + 前沿层追问 + 后台子 Agent 查事实，源自 `grill-me` / `grilling`）、`to-spec`（最高且最少的测试接缝 Seam、禁写易腐化文件路径、原型验证片段例外、临时工单生命周期）、双分支可抛弃原型与废分支归档（源自 `prototype`）、满足 3 条门槛的极简 ADR 与直接删除制（无 `Status` 栏，源自 `domain-modeling` / `ADR-FORMAT.md`），以及 `writing-for-agents` 中的技能写作心法（按序列拆分防抢跑、Leading words、清理 no-ops）。
 - **L2EC 自身整合与扩展**：将高频原则内联进 1 个极薄路由 + 4 张阶段隔离作战卡以消除多余工具调用税；`to-decision`（按寿命分流当期临时工单、受上限约束的 `AGENTS.md` 长期偏好与唯一递增编号 ADR）；0 token 聚合脚本 `scripts/ketchup.py`；以及 **Taste Gate**（`taste-gate`：体验目标 + 交付分 vs 作品分 + 反对当前方向的最强理由）。
