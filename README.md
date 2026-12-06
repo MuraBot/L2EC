@@ -1,9 +1,20 @@
-# L2EC
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo-light.svg" alt="L2EC" width="320">
+  </picture>
+</p>
 
-English · [简体中文](README.zh-CN.md)
+<p align="center">
+  <strong>An agent-native, low-prose project workflow.</strong><br>
+  Code, types, and behavioral tests carry the truth. Keep prose strictly to active goals, persistent user preferences, and rare non-obvious Whys.
+</p>
 
-**An agent-native, low-prose project workflow.**  
-Code, types, and behavioral tests carry the truth. Keep prose strictly to active goals, persistent user preferences, and rare non-obvious Whys.
+<p align="center">
+  English · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+---
 
 - **1 thin router** (`skills/l2ec/SKILL.md`) + **4 stage-isolated playbooks** + **11 lazy-loaded skills** (all marked `disable-model-invocation: true` with Codex `agents/openai.yaml` guards).
 - **Zero Markdown policing**: no prose linters or bloated spec trees. Invest automation in project-native verification (`.l2ec/verify/`) and co-located scripts (`ketchup.py`, `log.py`).

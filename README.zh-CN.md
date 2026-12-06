@@ -1,9 +1,20 @@
-# L2EC
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo-light.svg" alt="L2EC" width="320">
+  </picture>
+</p>
 
-[English](README.md) · 简体中文
+<p align="center">
+  <strong>面向 Agent 时代的轻量化、低散文项目协作技能。</strong><br>
+  代码、类型与行为测试承载真相；文字只留当期目标、长期用户偏好与极少数反直觉 Why。
+</p>
 
-**面向 Agent 时代的轻量化、低散文项目协作技能。**  
-代码、类型与行为测试承载真相；文字只留当期目标、长期用户偏好与极少数反直觉 Why。
+<p align="center">
+  <a href="README.md">English</a> · 简体中文
+</p>
+
+---
 
 - **1 个极薄常驻总控**（`skills/l2ec/SKILL.md`）+ **4 张阶段隔离作战卡** + **11 个懒加载单兵技能**（全员配置 `disable-model-invocation: true` 与 Codex `agents/openai.yaml`，平时 0 上下文占用）。
 - **零 Markdown 格式警察**：不查句长和公文模板，把自动化火力投入项目专属验收（`.l2ec/verify/`）与随技能共置的确定性脚本（`ketchup.py`、`log.py`）。

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 120" width="368" height="120" role="img" aria-label="L2EC">
+  <title>L2EC</title>
+  <g transform="translate(12 12) scale(0.8)">
+    <path d="M26 12H36A14 14 0 0 1 50 26V54A16 16 0 0 0 66 70H94A14 14 0 0 1 108 84V94A14 14 0 0 1 94 108H26A14 14 0 0 1 12 94V26A14 14 0 0 1 26 12Z" fill="#E6EDF3"/>
+    <rect x="64" y="13" width="44" height="20" rx="8" fill="#D87CA0"/>
+    <rect x="58" y="39" width="32" height="20" rx="8" fill="#E8A0BC"/>
+  </g>
+  <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M138 35V75Q138 85 148 85H174" stroke="#E6EDF3"/>
+    <path d="M196 48C196 34 234 33 234 48C234 59 218 66 196 85H236" stroke="#D87CA0"/>
+    <path d="M292 35H268Q258 35 258 45V75Q258 85 268 85H292M258 60H286" stroke="#E6EDF3"/>
+    <path d="M348 45C342 33 314 34 314 60C314 86 342 87 348 75" stroke="#E6EDF3"/>
+  </g>
+</svg>

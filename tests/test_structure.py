@@ -63,6 +63,17 @@ class TestL2ECStructure(unittest.TestCase):
         self.assertTrue(manifest.get("description"))
         prompts = manifest.get("suggestedPrompts", [])
         self.assertLessEqual(len(prompts), 3, "suggestedPrompts should have at most 3 entries")
+        if manifest.get("logo"):
+            self.assertTrue((ROOT / manifest["logo"]).is_file(), f"Missing logo: {manifest['logo']}")
+        claude_manifest = ROOT / ".claude-plugin" / "plugin.json"
+        if claude_manifest.is_file():
+            cm = json.loads(claude_manifest.read_text(encoding="utf-8"))
+            self.assertEqual(cm.get("version"), manifest["version"], ".claude-plugin/plugin.json version drift")
+            self.assertEqual(
+                (ROOT / ".claude-plugin" / "icon.png").read_bytes(),
+                (ROOT / "assets" / "icon.png").read_bytes(),
+                ".claude-plugin/icon.png drifted from assets/icon.png",
+            )
         self.assertTrue((ROUTER_DIR / "SKILL.md").is_file())
         self.assertEqual(
             sorted(p.name for p in (ROUTER_DIR / "playbooks").glob("*.md")),

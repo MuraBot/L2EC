@@ -3,6 +3,7 @@
   "displayName": "L2EC",
   "version": "0.1.0-a.1",
   "description": "Agent-native, low-prose project workflow: fast alignment, built-in grilling, throwaway prototypes, executable verification, and Taste Gate.",
+  "logo": "assets/icon.png",
   "repository": "https://github.com/MuraBot/L2EC",
   "suggestedPrompts": [
     "Align this new project idea with L2EC before writing code",

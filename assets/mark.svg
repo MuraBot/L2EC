@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="L2EC">
+  <title>L2EC</title>
+  <rect x="10" y="10" width="100" height="100" rx="23" fill="#1B2028" stroke="#363E4D" stroke-width="1.5"/>
+  <g transform="translate(18 18) scale(0.7)">
+    <path d="M26 12H36A14 14 0 0 1 50 26V54A16 16 0 0 0 66 70H94A14 14 0 0 1 108 84V94A14 14 0 0 1 94 108H26A14 14 0 0 1 12 94V26A14 14 0 0 1 26 12Z" fill="#EEF2F6"/>
+    <rect x="64" y="13" width="44" height="20" rx="8" fill="#D87CA0"/>
+    <rect x="58" y="39" width="32" height="20" rx="8" fill="#E8A0BC"/>
+  </g>
+</svg>

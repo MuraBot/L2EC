@@ -1,0 +1,11 @@
+{
+  "name": "l2ec",
+  "version": "0.1.0-a.1",
+  "description": "Agent-native, low-prose project workflow: fast alignment, built-in grilling, throwaway prototypes, executable verification, and Taste Gate.",
+  "author": {
+    "name": "MuraBot"
+  },
+  "homepage": "https://github.com/MuraBot/L2EC",
+  "repository": "https://github.com/MuraBot/L2EC",
+  "license": "MIT"
+}
