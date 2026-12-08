@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Insane
 
+> "Your prompts should feel a little delusional." — In this era, timidity is wasted compute; aim so high and craft so well that competitors retire to a farm.
+
 Rewrite an ordinary prompt—engineering or creative—into a high-ambition, breakthrough-forcing prompt with strict guardrails. Output the rewritten prompt only; do not execute the task until the user confirms.
 
 ## 1. Lock Intent Invariants
