@@ -1,0 +1,5 @@
+interface:
+  display_name: "Insane"
+  short_description: "Rewrite an ordinary prompt into a guarded, breakthrough-forcing prompt"
+policy:
+  allow_implicit_invocation: false

@@ -29,6 +29,7 @@ For clear changes under 30 minutes, skip `grill`, temporary tickets, and ADRs:
 | New idea or fuzzy request needing sharp scope & experience goals | `./playbooks/1-align.md` |
 | Unfamiliar domain or missing expert vocabulary / neighboring solutions | `../reframe/SKILL.md` |
 | Need deeper expert-level prompt, primary sources, and experiment-vs-preference split | `../sharpen/SKILL.md` |
+| Escalate an ordinary engineering or creative prompt past local optima with guardrail counter-metrics | `../insane/SKILL.md` |
 | Complex, multi-branch design with unstated assumptions | `../grill/SKILL.md` |
 | Alignment done; lock temporary ticket, preferences & unique ADRs (default) | `../to-decision/SKILL.md` |
 | Need a formal specification for external review or an issue tracker | `../to-spec/SKILL.md` |

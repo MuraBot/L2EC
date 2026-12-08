@@ -14,6 +14,7 @@ Clarify a fuzzy idea in one fast round and pick the right exit. Do not write pro
 Present all 4 items in one turn and recommend a single next step:
 - **Unfamiliar domain or missing expert vocabulary** → `../../reframe/SKILL.md` to unlock domain terms and neighboring solutions.
 - **Need top-professional depth and sharper verification criteria** → `../../sharpen/SKILL.md` to deepen the prompt.
+- **Need order-of-magnitude ambition with strict guardrails against cost-shifting** → `../../insane/SKILL.md` to escalate the prompt.
 - **Multi-branch or high uncertainty** → `../../grill/SKILL.md` to clear the design tree.
 - **Unclear UI feel or state model** → `../../prototype-arena/SKILL.md` to decide with runnable artifacts.
 - **Clear goal and boundaries** → `../../to-decision/SKILL.md` (or `../../to-spec/SKILL.md` for formal review).
