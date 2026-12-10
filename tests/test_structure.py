@@ -80,7 +80,7 @@ class TestL2ECStructure(unittest.TestCase):
             ["1-align.md", "2-build.md", "3-gate.md", "4-correct.md"],
         )
         actual_skills = sorted(p.parent.name for p in SKILLS_DIR.glob("*/SKILL.md"))
-        self.assertEqual(len(actual_skills), 15)
+        self.assertEqual(len(actual_skills), 17)
 
     def test_agy_plugin_validate_strict_if_installed(self) -> None:
         agy = shutil.which("agy")
@@ -119,7 +119,7 @@ class TestL2ECStructure(unittest.TestCase):
         self.assertTrue(router_fm.get("description"))
 
         lazy_files = sorted(p for p in SKILLS_DIR.glob("*/SKILL.md") if p.parent.name != "l2ec")
-        self.assertEqual(len(lazy_files), 14, "Expected 14 lazy skills alongside l2ec router")
+        self.assertEqual(len(lazy_files), 16, "Expected 16 lazy skills alongside l2ec router")
 
         for skill_md in lazy_files:
             fm = _parse_frontmatter(skill_md)

@@ -38,8 +38,10 @@ For clear changes under 30 minutes, skip `grill`, temporary tickets, and ADRs:
 | Milestone ship: adversarial review, Taste Gate, close ticket, clean repo | `./playbooks/3-gate.md` |
 | Run Taste Gate standalone (Delivery vs Craft score + counter-argument) | `../taste-gate/SKILL.md` |
 | Diagnose root cause, enforce 5-layer fix, retire redundant prose | `./playbooks/4-correct.md` (or `../correct/SKILL.md`) |
+| Explain how a subsystem works, runtime flow, or where code should live | `../how/SKILL.md` |
 | Catch up after time away with plain summary + screenshots | `../ketchup/SKILL.md` |
 | Previous reply had too much jargon; re-pitch in plain language | `../bro/SKILL.md` |
+| Strip AI tells from prose, docs, or messages | `../unslop/SKILL.md` |
 | Post-task reflection to improve L2EC and prune no-ops | `../reflect/SKILL.md` |
 | Capture or refresh recurring user preferences and workflow pace into L2EC | `../tune-mode/SKILL.md` |
 | Long unattended run requiring append-only audit log | `../show-me-your-work/SKILL.md` |
