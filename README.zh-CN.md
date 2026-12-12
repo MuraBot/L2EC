@@ -7,7 +7,7 @@
 
 <p align="center">
   <strong>面向 Agent 时代的轻量化、低散文项目协作技能。</strong><br>
-  代码、类型与行为测试承载真相；文字只留当期目标、长期用户偏好与极少数反直觉 Why。
+  让产品自明、代码自解释、结果可独立验证。把上下文当作工程资源，让开发者和编程 Agent 无需原始对话也能从工作树接手。产品有真实的自动化需求时，再提供相应入口。
 </p>
 
 <p align="center">
@@ -15,6 +15,8 @@
 </p>
 
 ---
+
+随着模型进步，逐步删去不再改善结果的规则和技能，直到不再需要 L2EC。
 
 - **1 个极薄常驻总控**（`skills/l2ec/SKILL.md`）+ **4 张阶段隔离作战卡** + **17 个懒加载单兵技能**（全员配置 `disable-model-invocation: true` 与 Codex `agents/openai.yaml`，按需加载正文）。
 - **零 Markdown 格式警察**：不查句长和公文模板，把自动化火力投入项目专属验收（`.l2ec/verify/`）与随技能共置的确定性脚本（`ketchup.py`、`log.py`）。
@@ -109,7 +111,7 @@ L2EC 深度借鉴了以下两套开源 Agent 技能体系的核心思想，并�
   - 借鉴与化用的技能及理念：`reframe`、`sharpen`、`how`、`unslop`、`correct`（5 层防错阶梯 + 红灯实证）、`ketchup`、`bro`、`reflect`（6 个月过滤漏斗 + 审批流）、`tune-mode`（化用自 `automate-me`）、`show-me-your-work`（追加式 TSV + 指针式证据）、`arena`、融入 `1-align` 的 `in-your-own-words`、项目专属验收思路（`.l2ec/verify/`），以及多项核心工程原则（*Attack the Premise*、*Subtract Before You Add*、*Laziness Protocol*、*Type System Discipline*、*Test Behavior Not Implementation*、*Guard the Context Window*、*Build the Lever*、*Experience First*、*Redesign from First Principles*）。
 - **[mattpocock/skills](https://github.com/mattpocock/skills)**（作者 Matt Pocock `@mattpocockuk`）：
   - 借鉴与化用的技能及理念：`grill`（设计树 + 前沿层追问 + 后台子 Agent 查事实，源自 `grill-me` / `grilling`）、`to-spec`（最高且最少的测试接缝 Seam、禁写易腐化文件路径、原型验证片段例外、临时工单生命周期）、双分支可抛弃原型与废分支归档（源自 `prototype`）、满足 3 条门槛的极简 ADR 与直接删除制（无 `Status` 栏，源自 `domain-modeling` / `ADR-FORMAT.md`），以及 `writing-for-agents` 中的技能写作心法（按序列拆分防抢跑、Leading words、清理 no-ops）。
-- **L2EC 自身整合与扩展**：将高频原则内联进 1 个极薄路由 + 4 张阶段隔离作战卡以消除多余工具调用税；`insane`（受 `@poteto`「delusional prompting」启发，面向工程与创意审美的野心提示词改写器，内置原意不变量、顶级标杆对标、护栏指标防成本转嫁与实证约束）；`to-decision`（按寿命分流当期临时工单、受上限约束的 `AGENTS.md` 长期偏好与唯一递增编号 ADR）；0 token 聚合脚本 `scripts/ketchup.py`；以及 **Taste Gate**（`taste-gate`：体验目标 + 交付分 vs 作品分 + 反对当前方向的最强理由）。
+- **L2EC 自身整合与扩展**：将高频原则内联进 1 个极薄路由 + 4 张阶段隔离作战卡以消除多余工具调用税；`insane`（受 `@poteto`「delusional prompting」启发，面向工程与创意审美的野心提示词改写器，内置原意不变量、顶级标杆对标、护栏指标防成本转嫁与实证约束）；`to-decision`（按寿命分流当期临时工单、受上限约束的 `AGENTS.md` 长期偏好与唯一递增编号 ADR）；本地聚合脚本 `scripts/ketchup.py`；以及 **Taste Gate**（`taste-gate`：体验目标 + 交付分 vs 作品分 + 反对当前方向的最强理由）。
 
 ## 许可证
 

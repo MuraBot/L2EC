@@ -12,7 +12,7 @@ Use only when a detailed specification is needed for external review, multi-mile
 
 1. Inspect existing code if needed; reuse canonical domain terms already in the codebase.
 2. Propose the **highest, fewest public test seams** (ideal count is 1) and confirm with the user.
-3. Publish the spec using the template below to the issue tracker or temporarily to `.l2ec/spec.md` (close/remove after shipping so prose does not sediment in the repo).
+3. Publish the spec using the template below to the issue tracker or temporarily to `.l2ec/spec.md` (retire with permission after all covered milestones ship).
 
 ## Template
 

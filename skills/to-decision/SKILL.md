@@ -15,7 +15,7 @@ Propose the **highest, fewest public seams** for testing the feature (prefer exi
 ## 2. Route by Lifespan (Single Source of Truth)
 
 ### A. Active Temporary Ticket → `.l2ec/current.md` (or issue)
-Delete/close once automated verification turns green and the user passes playtesting. Include only these 5 parts; omit brittle file paths and implementation prose (sole exception: inline a prototype-validated state machine, schema, or type shape trimmed to the decision core, marked as from prototype):
+With permission, delete/close once automated verification turns green and the user passes playtesting. Include only these 5 parts; omit brittle file paths and implementation prose (sole exception: inline a prototype-validated state machine, schema, or type shape trimmed to the decision core, marked as from prototype):
 
 ```markdown
 # <One-sentence deliverable goal>
@@ -40,7 +40,7 @@ Delete/close once automated verification turns green and the user passes playtes
 Record only cross-round tastes or boundaries invisible in code/types/lint (hard cap 10 lines, 1 positive imperative line each; replace conflicting lines, and evict or promote to lint/tests before adding). Never copy workspace-root `AGENTS.md` rules into project files.
 
 ### C. Qualifying Architectural Whys → `.l2ec/adr/D001-slug.md` (Rare)
-Only when all 3 hold (**hard to reverse**, **surprising without context**, **real trade-off**), lazily write 1–3 sentences (no `Status` field) at `.l2ec/adr/D<next>-slug.md`, where `next = max(existing files, git log history) + 1` (never reuse deleted IDs; leave gaps). When superseded, note the dropped option in the new ADR and delete the old file immediately.
+Only when all 3 hold (**hard to reverse**, **surprising without context**, **real trade-off**), lazily write 1–3 sentences (no `Status` field) at `.l2ec/adr/D<next>-slug.md`, where `next = max(existing files, git log history) + 1` (never reuse deleted IDs; leave gaps). When superseded, note the dropped option in the new ADR and retire the old file with permission.
 
 ## Done Criterion
 

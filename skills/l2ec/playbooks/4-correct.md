@@ -23,4 +23,4 @@ After any layer 1–4 fix, delete every `AGENTS.md` `## Preferences` line now en
 
 ## Done Criterion
 
-New check proven red on the past mistake and green after the fix; redundant prose rules and superseded ADRs deleted.
+New check proven red on the past mistake and green after the fix; redundant rules pruned, superseded ADRs retired with permission or flagged for cleanup.

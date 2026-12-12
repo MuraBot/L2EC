@@ -15,7 +15,7 @@ Automated tests prove the build is **correct**; Taste Gate ensures it is **genui
 
 ## Protocol
 
-1. **Hand over a live experience**: Provide one launch command or latest key screenshots. Never ask the user to score prose alone.
+1. **Hand over a live experience**: Share the build or screenshots. For interactive work, give a goal without steps. Can users predict the effect, finish and recognize success or recover from an error? Flag the first hesitation. Check whether copy helps the user decide or merely narrates the implementation. Fix confusing controls first. Verify interactions live.
 2. **Collect dual scores (1–5 each + one-sentence gut reaction)**:
    - **Delivery Score**: Did it work accurately across requirements and edge cases?
    - **Craft Score**: Against the 3–5 experience goals, does it look, feel, and play great?

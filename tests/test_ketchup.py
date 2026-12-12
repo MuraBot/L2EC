@@ -88,6 +88,45 @@ class TestKetchup(unittest.TestCase):
             self.assertIn("Ship audio mixer", md)
             self.assertIn("shots/new.png", md)
 
+    def test_spec_discovery_keeps_supporting_text_out_of_snapshot(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            docs = root / ".l2ec"
+            (docs / "adr").mkdir(parents=True)
+            for name in ("spec.md", "adr/D001-clock.md", "work-log.tsv"):
+                (docs / name).write_text("unrelated details", encoding="utf-8")
+            for has_ticket in (False, True):
+                if has_ticket:
+                    (docs / "current.md").write_text("# Export", encoding="utf-8")
+                data = ketchup.collect(root)
+                summary = ketchup.render_markdown(data)
+                self.assertIn(".l2ec/spec.md", summary)
+                self.assertIn("D001-clock.md", summary)
+                self.assertEqual("Export" in summary, has_ticket)
+                self.assertNotIn("unrelated details", json.dumps(data))
+
+    def test_snapshot_limits_noise_and_preserves_staged_changes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _git(root, "init")
+            adr = root / ".l2ec" / "adr"
+            adr.mkdir(parents=True)
+            for i in range(25):
+                (adr / f"D{i:03d}.md").write_text("private rationale", encoding="utf-8")
+            _git(root, "add", ".l2ec")
+            small = ketchup.collect(root)
+            full = ketchup.collect(root, details=True)
+            self.assertEqual(len(small["l2ec"]["adrs"]), 5)
+            self.assertEqual(small["l2ec"]["adrs_omitted"], 20)
+            self.assertEqual(len(full["l2ec"]["adrs"]), 25)
+            self.assertNotIn("D000.md", small["git"]["staged_stat"])
+            self.assertIn("D000.md", full["git"]["staged_stat"])
+            summary = ketchup.render_markdown(small)
+            self.assertIn("Staged Diff Stat", summary)
+            self.assertIn("20 of 25", summary)
+            self.assertIn("--details", summary)
+            self.assertNotIn("private rationale", json.dumps(full))
+
     def test_unborn_git_repo_detected_gracefully(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)

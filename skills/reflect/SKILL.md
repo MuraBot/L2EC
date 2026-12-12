@@ -20,7 +20,7 @@ Mine **this active conversation** for durable lessons and removable no-ops, and 
 3. Context the user had to supply manually that the agent could have fetched itself.
 4. Verification checks skipped or never run on the real artifact.
 5. An L2EC skill that should have fired but did not (tune its `description` triggers only; do not pad its body).
-6. **Subtraction signal**: any rule that is a model no-op (the model already obeys it by default) or an unused mechanism across recent projects.
+6. **Subtraction signal**: As models improve, test whether removing a rule changes outcomes on comparable tasks. Propose retiring rules or whole skills that no longer help. Preserve explicit user constraints.
 
 ## 6-Month Filter (Prevent Bloat)
 

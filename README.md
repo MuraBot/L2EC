@@ -7,7 +7,7 @@
 
 <p align="center">
   <strong>An agent-native, low-prose project workflow.</strong><br>
-  Code, types, and behavioral tests carry the truth. Keep prose strictly to active goals, persistent user preferences, and rare non-obvious Whys.
+  Make products understandable without coaching, code readable without narration and results independently verifiable. A new contributor or coding agent should be able to resume from the checkout alone. Add automation interfaces only for demonstrated needs.
 </p>
 
 <p align="center">
@@ -15,6 +15,8 @@
 </p>
 
 ---
+
+As models improve, retire rules and skills that no longer improve outcomes, even if that eventually leaves no need for L2EC.
 
 - **1 thin router** (`skills/l2ec/SKILL.md`) + **4 stage-isolated playbooks** + **17 lazy-loaded skills** (all marked `disable-model-invocation: true` with Codex `agents/openai.yaml` guards).
 - **Zero Markdown policing**: no prose linters or bloated spec trees. Invest automation in project-native verification (`.l2ec/verify/`) and co-located scripts (`ketchup.py`, `log.py`).
@@ -61,7 +63,7 @@ L2EC/
 │   ├── taste-gate/           # Delivery vs Craft scoring & candid counter-argument
 │   ├── correct/              # 5-layer mistake ladder & red-proof regression checks
 │   ├── how/                  # Read-only subagent architecture walkthrough
-│   ├── ketchup/              # Sub-second snapshot via scripts/ketchup.py
+│   ├── ketchup/              # Local snapshot via scripts/ketchup.py
 │   ├── bro/                  # On-demand zero-jargon translator
 │   ├── unslop/               # Stable-ID rules that cut AI tells from writing
 │   ├── reflect/              # Post-task 6-month lesson filter & no-op pruner
@@ -108,7 +110,7 @@ L2EC stands on the shoulders of two open-source agent skill collections and adap
   - Skills and ideas adapted: `reframe`, `sharpen`, `how`, `unslop`, `correct` (5-layer mistake ladder + red-proof rule), `ketchup`, `bro`, `reflect` (6-month filter + approval gate), `tune-mode` (adapted from `automate-me`), `show-me-your-work` (append-only TSV + pointer-only evidence), `arena`, `in-your-own-words` (folded into `1-align`), project-native verification (`.l2ec/verify/`), and core engineering principles (*Attack the Premise*, *Subtract Before You Add*, *Laziness Protocol*, *Type System Discipline*, *Test Behavior Not Implementation*, *Guard the Context Window*, *Build the Lever*, *Experience First*, *Redesign from First Principles*).
 - **[mattpocock/skills](https://github.com/mattpocock/skills)** by Matt Pocock (`@mattpocockuk`):
   - Skills and ideas adapted: `grill` (design-tree & frontier interview with background fact lookups, from `grill-me` / `grilling`), `to-spec` (highest/fewest test seams, no brittle file paths, prototype-validated snippet exception, temporary ticket lifecycle), dual-branch throwaway prototypes & throwaway-branch capture (from `prototype`), 3-bar unique-ID ADRs with direct deletion and no `Status` field (from `domain-modeling` / `ADR-FORMAT.md`), and skill-writing principles from `writing-for-agents` (sequence splitting against premature completion, leading words, no-op pruning).
-- **L2EC additions**: unified thin router + 4 stage-isolated playbooks to minimize tool-call overhead, `insane` (inspired by `@poteto`'s *"delusional prompting"*: engineering & creative breakthrough prompt rewriter with intent invariants, domain-peak benchmarks, guardrail counter-metrics, and empirical proof), `to-decision` (lifespan routing across temporary tickets, capped `AGENTS.md` preferences, and unique-ID ADRs), zero-token `scripts/ketchup.py`, and **Taste Gate** (`taste-gate`: Experience Goals + Delivery Score vs Craft Score + candid counter-argument).
+- **L2EC additions**: unified thin router + 4 stage-isolated playbooks to minimize tool-call overhead, `insane` (inspired by `@poteto`'s *"delusional prompting"*: engineering & creative breakthrough prompt rewriter with intent invariants, domain-peak benchmarks, guardrail counter-metrics, and empirical proof), `to-decision` (lifespan routing across temporary tickets, capped `AGENTS.md` preferences, and unique-ID ADRs), local `scripts/ketchup.py`, and **Taste Gate** (`taste-gate`: Experience Goals + Delivery Score vs Craft Score + candid counter-argument).
 
 ## License
 
