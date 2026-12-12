@@ -22,6 +22,12 @@ For clear changes under 30 minutes, skip `grill`, temporary tickets, and ADRs:
 4. **Attack the premise**: Stuck twice under the same premise → stop, state the premise, test the premise directly. Never write a third patch on top of it.
 5. **Guard the context window**: Offload broad searches and large reads to subagents. Open a fresh session after each verifiable slice.
 
+## Coding Discipline
+
+- Prefer linear control flow, guard clauses, cohesive modules, and narrow dependencies. Avoid unnecessary indirection.
+- Resolve defaults at system boundaries. Pass behavioral dependencies and configuration explicitly.
+- Prefer real integrations. Keep unit tests for pure logic. Use test doubles only at justified boundaries. Never fake the behavior under test.
+
 ## Router (Read Only the Active Card or Skill)
 
 | Trigger | Read & Run |
