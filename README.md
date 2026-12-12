@@ -16,7 +16,7 @@
 
 ---
 
-- **1 thin router** (`skills/l2ec/SKILL.md`) + **4 stage-isolated playbooks** + **16 lazy-loaded skills** (all marked `disable-model-invocation: true` with Codex `agents/openai.yaml` guards).
+- **1 thin router** (`skills/l2ec/SKILL.md`) + **4 stage-isolated playbooks** + **17 lazy-loaded skills** (all marked `disable-model-invocation: true` with Codex `agents/openai.yaml` guards).
 - **Zero Markdown policing**: no prose linters or bloated spec trees. Invest automation in project-native verification (`.l2ec/verify/`) and co-located scripts (`ketchup.py`, `log.py`).
 - **Built-in Taste Gate**: pair engineering correctness (**Delivery Score**) with real user feel and craft (**Craft Score**).
 
@@ -34,13 +34,13 @@ You can also clone the repo and copy individual folders from `skills/` directly 
 
 **Standalone** (each works completely on its own):
 
-`reframe`, `sharpen`, `insane`, `how`, `unslop`, `bro`, `ketchup`, `prototype-arena`, `taste-gate`, `show-me-your-work`, `reflect`
+`reframe`, `sharpen`, `insane`, `how`, `unslop`, `bro`, `ketchup`, `prototype-arena`, `taste-gate`, `project-doctor`, `show-me-your-work`, `reflect`
 
 **Composable** (install together for full workflow routing):
 
 | Skill | Works with |
 |---|---|
-| `l2ec` | `reframe`, `sharpen`, `insane`, `grill`, `to-decision`, `to-spec`, `prototype-arena`, `taste-gate`, `correct`, `how`, `ketchup`, `bro`, `unslop`, `reflect`, `tune-mode`, `show-me-your-work` |
+| `l2ec` | `reframe`, `sharpen`, `insane`, `grill`, `to-decision`, `to-spec`, `prototype-arena`, `taste-gate`, `correct`, `how`, `ketchup`, `bro`, `unslop`, `reflect`, `tune-mode`, `show-me-your-work`, `project-doctor` |
 | `grill` | `to-decision`, `to-spec`, `prototype-arena` |
 | `to-spec` | `to-decision` |
 | `to-decision` / `correct` / `tune-mode` | `l2ec` |
@@ -66,6 +66,7 @@ L2EC/
 │   ├── unslop/               # Stable-ID rules that cut AI tells from writing
 │   ├── reflect/              # Post-task 6-month lesson filter & no-op pruner
 │   ├── tune-mode/            # Capture recurring preferences into L2EC
+│   ├── project-doctor/       # Standalone repository health scan and handoff
 │   └── show-me-your-work/    # Optional append-only TSV logger (scripts/log.py)
 ├── template/                 # Minimal 3-file project starter (AGENTS.md, CLAUDE.md, README.md)
 ├── evals/                    # Subtraction eval log
@@ -74,9 +75,21 @@ L2EC/
 
 ## Quick Start
 
-1. Copy `template/` into a new project folder (short ASCII name, no spaces) and run `git init -b main`.
-2. Fill the one-line summary and initial preferences in `AGENTS.md`, then invoke `l2ec` to align the idea.
-3. Run `/grill` for multi-branch designs, `/prototype-arena` when feel or state is unclear, and `/to-decision` to lock the temporary ticket.
+1. Align goals and acceptance criteria with `l2ec`. After approval, Build guides the agent through seeding project rules from the bundled starter. For manual setup copy `template/`.
+2. Preserve existing choices and fill in verified commands. Resume from the checkout's `AGENTS.md` and active task. Pass rules, scope, acceptance criteria and commands to every worker.
+3. Keep engineering principles in the checkout. Load detailed checks for takeovers, risky refactors, merges or milestones. Verify delivery with native types, lint, tests and user journeys.
+
+Use `grill` for branching decisions, `prototype-arena` to compare interactions and `to-decision` to capture the active ticket.
+
+## Standalone project-doctor
+
+Copy just `skills/project-doctor/`. The scanner needs Python 3.9+ and its standard library. Git metrics require Git. The agent defaults to read-only `report`, writes a task list in `handoff`, and edits only within authorization in `fix`. From the skill directory run:
+
+```sh
+python scripts/scan_health.py "path/to/repo"
+python scripts/scan_health.py "path/to/repo" --scope src --format json
+python scripts/scan_health.py "path/to/repo" --churn-days 60
+```
 
 ## Verify L2EC
 

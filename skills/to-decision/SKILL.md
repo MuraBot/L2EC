@@ -44,4 +44,4 @@ Only when all 3 hold (**hard to reverse**, **surprising without context**, **rea
 
 ## Done Criterion
 
-Report exact files written, updated, or deleted, then hand off to `../l2ec/playbooks/2-build.md`.
+Report exact files written, updated, or deleted, then pass the checkout root, applicable rules, ticket and verification command to `../l2ec/playbooks/2-build.md`.

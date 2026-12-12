@@ -16,7 +16,7 @@
 
 ---
 
-- **1 个极薄常驻总控**（`skills/l2ec/SKILL.md`）+ **4 张阶段隔离作战卡** + **16 个懒加载单兵技能**（全员配置 `disable-model-invocation: true` 与 Codex `agents/openai.yaml`，平时 0 上下文占用）。
+- **1 个极薄常驻总控**（`skills/l2ec/SKILL.md`）+ **4 张阶段隔离作战卡** + **17 个懒加载单兵技能**（全员配置 `disable-model-invocation: true` 与 Codex `agents/openai.yaml`，按需加载正文）。
 - **零 Markdown 格式警察**：不查句长和公文模板，把自动化火力投入项目专属验收（`.l2ec/verify/`）与随技能共置的确定性脚本（`ketchup.py`、`log.py`）。
 - **内置品味把关（Taste Gate）**：工程验收保证「做对了」（**交付分**），真实试玩保证「做得好」（**作品分**）。
 - **英文指令体 + 中文触发词**：内部规则以精炼英文祈使句写就，省 token 且跨模型遵循更稳；每个技能的 `description` 保留中文触发短语，平时直接用中文沟通即可精准调用。
@@ -35,13 +35,13 @@ npx skills add MuraBot/L2EC
 
 **可独立使用**（单个目录拎走即用，不依赖其他技能）：
 
-`reframe`、`sharpen`、`insane`、`how`、`unslop`、`bro`、`ketchup`、`prototype-arena`、`taste-gate`、`show-me-your-work`、`reflect`
+`reframe`、`sharpen`、`insane`、`how`、`unslop`、`bro`、`ketchup`、`prototype-arena`、`taste-gate`、`project-doctor`、`show-me-your-work`、`reflect`
 
 **组合使用**（成套安装发挥完整工作流）：
 
 | 技能 | 建议搭配 |
 |---|---|
-| `l2ec` | `reframe`、`sharpen`、`insane`、`grill`、`to-decision`、`to-spec`、`prototype-arena`、`taste-gate`、`correct`、`how`、`ketchup`、`bro`、`unslop`、`reflect`、`tune-mode`、`show-me-your-work` |
+| `l2ec` | `reframe`、`sharpen`、`insane`、`grill`、`to-decision`、`to-spec`、`prototype-arena`、`taste-gate`、`correct`、`how`、`ketchup`、`bro`、`unslop`、`reflect`、`tune-mode`、`show-me-your-work`、`project-doctor` |
 | `grill` | `to-decision`、`to-spec`、`prototype-arena` |
 | `to-spec` | `to-decision` |
 | `to-decision` / `correct` / `tune-mode` | `l2ec` |
@@ -67,6 +67,7 @@ L2EC/
 │   ├── unslop/               # 稳定编号规则清单，去掉文字里的 AI 味
 │   ├── reflect/              # 复盘改进 L2EC 本体 + 6 个月漏斗 + 清理 no-op
 │   ├── tune-mode/            # 提炼个人偏好与推进节奏固化到 L2EC
+│   ├── project-doctor/       # 独立仓库体检与修复交接
 │   └── show-me-your-work/    # 可选长程追加式审计日志（自带 scripts/log.py）
 ├── template/                 # 极薄新项目 3 件套（AGENTS.md、CLAUDE.md、README.md）
 ├── evals/                    # 减法 Eval 记录
@@ -75,9 +76,21 @@ L2EC/
 
 ## 快速开始
 
-1. 复制 `template/` 为新项目目录（简短英文名、无空格），运行 `git init -b main`。
-2. 填写 `AGENTS.md` 的一句话定位和初始偏好，直接让 Agent 按 `l2ec` 对齐想法。
-3. 复杂需求用 `/grill` 追问，拿不准体感或状态用 `/prototype-arena` 跑原型，达成共识后用 `/to-decision` 落当期临时工单。
+1. 使用 `l2ec` 明确目标和验收条件。确认立项后，Build 会引导代理用随技能分发的模板初始化项目规则。手动建项目也可以复制 `template/`。
+2. 保留已有约定，填入验证过的启动和验收命令。换会话时，读取当前工作树的 `AGENTS.md` 和有效任务。每次派工都传入规则、范围、验收条件和命令。
+3. 项目常驻简短工程原则。接手旧项目、大型重构、合并或里程碑时按需读取详细检查项。以项目自己的类型检查、Lint、测试和用户路径验证交付。
+
+多分支设计可用 `grill`，交互体验不确定时用 `prototype-arena`，通过 `to-decision` 确认当前任务。
+
+## 单独使用 project-doctor
+
+只复制 `skills/project-doctor/` 即可。无需安装 L2EC。扫描器只依赖 Python 3.9+ 标准库，Git 统计需要 Git。默认 `report` 只读，`handoff` 输出交接单，`fix` 仅由代理在授权范围内修改。以下命令从技能目录执行。
+
+```sh
+python scripts/scan_health.py "path/to/repo"
+python scripts/scan_health.py "path/to/repo" --scope src --format json
+python scripts/scan_health.py "path/to/repo" --churn-days 60
+```
 
 ## 运行自身测试
 

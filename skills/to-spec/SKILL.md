@@ -40,4 +40,4 @@ Omit file paths and code snippets; sole exception is a trimmed, prototype-valida
 Explicit exclusions for this spec.
 ```
 
-Route any newly settled persistent preferences or qualifying ADRs using `../to-decision/SKILL.md`.
+Route any newly settled persistent preferences or qualifying ADRs using `../to-decision/SKILL.md`. When implementation is approved, start with **Before Coding** in `../l2ec/playbooks/2-build.md`.

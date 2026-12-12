@@ -1,0 +1,5 @@
+interface:
+  display_name: "Project Doctor"
+  short_description: "Check repository health and prepare evidence-backed repairs"
+policy:
+  allow_implicit_invocation: false

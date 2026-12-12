@@ -22,11 +22,9 @@ For clear changes under 30 minutes, skip `grill`, temporary tickets, and ADRs:
 4. **Attack the premise**: Stuck twice under the same premise → stop, state the premise, test the premise directly. Never write a third patch on top of it.
 5. **Guard the context window**: Offload broad searches and large reads to subagents. Open a fresh session after each verifiable slice.
 
-## Coding Discipline
+## Project Continuity
 
-- Prefer linear control flow, guard clauses, cohesive modules, and narrow dependencies. Avoid unnecessary indirection.
-- Resolve defaults at system boundaries. Pass behavioral dependencies and configuration explicitly.
-- Prefer real integrations. Keep unit tests for pure logic. Use test doubles only at justified boundaries. Never fake the behavior under test.
+Before coding or dispatching work, including the fast lane, follow **Before Coding** in `./playbooks/2-build.md`. Project rules travel with the checkout. Never assume a worker inherits this chat or has L2EC installed.
 
 ## Router (Read Only the Active Card or Skill)
 
@@ -41,6 +39,7 @@ For clear changes under 30 minutes, skip `grill`, temporary tickets, and ADRs:
 | Need a formal specification for external review or an issue tracker | `../to-spec/SKILL.md` |
 | Unsure about logic state or UI feel; test with throwaway prototypes or arena | `../prototype-arena/SKILL.md` |
 | Set up/sync `.l2ec/verify/` and build in verifiable vertical slices | `./playbooks/2-build.md` |
+| Repository health, takeover, risky refactor or post-merge review | `../project-doctor/SKILL.md` (optional, read-only by default) |
 | Milestone ship: adversarial review, Taste Gate, close ticket, clean repo | `./playbooks/3-gate.md` |
 | Run Taste Gate standalone (Delivery vs Craft score + counter-argument) | `../taste-gate/SKILL.md` |
 | Diagnose root cause, enforce 5-layer fix, retire redundant prose | `./playbooks/4-correct.md` (or `../correct/SKILL.md`) |

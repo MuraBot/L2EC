@@ -80,7 +80,7 @@ class TestL2ECStructure(unittest.TestCase):
             ["1-align.md", "2-build.md", "3-gate.md", "4-correct.md"],
         )
         actual_skills = sorted(p.parent.name for p in SKILLS_DIR.glob("*/SKILL.md"))
-        self.assertEqual(len(actual_skills), 17)
+        self.assertEqual(len(actual_skills), 18)
 
     def test_agy_plugin_validate_strict_if_installed(self) -> None:
         agy = shutil.which("agy")
@@ -119,7 +119,7 @@ class TestL2ECStructure(unittest.TestCase):
         self.assertTrue(router_fm.get("description"))
 
         lazy_files = sorted(p for p in SKILLS_DIR.glob("*/SKILL.md") if p.parent.name != "l2ec")
-        self.assertEqual(len(lazy_files), 16, "Expected 16 lazy skills alongside l2ec router")
+        self.assertEqual(len(lazy_files), 17, "Expected 17 lazy skills alongside l2ec router")
 
         for skill_md in lazy_files:
             fm = _parse_frontmatter(skill_md)
@@ -151,6 +151,19 @@ class TestL2ECStructure(unittest.TestCase):
         self.assertLessEqual(len(tpl_agents), 40)
         self.assertLessEqual(len(tpl_claude), 5)
         self.assertIn("AGENTS.md", "\n".join(tpl_claude))
+
+    def test_checkout_rules_ship_with_router(self) -> None:
+        template = (ROOT / "template/AGENTS.md").read_bytes()
+        self.assertEqual((ROUTER_DIR / "assets/AGENTS.md").read_bytes(), template)
+        for section in (b"## Engineering", b"## Resume & Delegate", b"## Run & Verify"):
+            self.assertIn(section, template)
+        build = (ROUTER_DIR / "playbooks/2-build.md").read_text(encoding="utf-8")
+        self.assertIn("../assets/AGENTS.md", build)
+        for field in ("Checkout / cwd:", "Read first:", "Task and allowed paths:", "Accept when:", "Verify:", "Return:"):
+            self.assertIn(field, build)
+        gate = (ROUTER_DIR / "playbooks/3-gate.md").read_text(encoding="utf-8")
+        self.assertIn("../../project-doctor/SKILL.md", gate)
+        self.assertIn("../project-doctor/SKILL.md", (ROUTER_DIR / "SKILL.md").read_text(encoding="utf-8"))
 
     def test_no_utf8_bom_or_machine_paths(self) -> None:
         win_abs = re.compile(r"[A-Za-z]:\\")

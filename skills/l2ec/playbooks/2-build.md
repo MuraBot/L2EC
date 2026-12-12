@@ -4,12 +4,29 @@ Turn the active ticket into working code, strict types, and an executable verifi
 
 ## Before Coding
 
-1. Read the active temporary ticket (`.l2ec/current.md` or issue) and `AGENTS.md`.
-2. Check whether project verification exists under `.l2ec/verify/` or `AGENTS.md` (`Run & Verify`).
+1. Locate the target checkout. Read its applicable instructions and active ticket, issue or current request. On resume, confirm the actual diff and remaining acceptance criteria.
+2. On approved project setup, seed a missing project `AGENTS.md` from `../assets/AGENTS.md`. Fill in the summary and real commands. For existing projects merge only missing, compatible guidance once. For Claude projects with no existing bridge, add `@AGENTS.md` to a new `CLAUDE.md`. Preserve local choices, never replace existing files or copy personal rules. For a one-off fix, follow the guidance in memory without scaffolding. Include it in any worker brief.
+3. Resolve **Run & Verify** and **Engineering** from the project, falling back to the bundled template. Replace unknown commands with tested ones as the first slice lands. Keep the handoff usable without installed skills.
+
+## Delegation
+
+Follow **Resume & Delegate** in the project or the bundled template. Send this block with every coding assignment, including nested delegation:
+
+```text
+Checkout / cwd: <worker's actual root>
+Read first: <AGENTS.md and applicable local instructions or inline rules>
+Before edits: confirm checkout, scope, rules and Verify command. Stop on mismatch.
+Task and allowed paths: <ticket or inline scope and exclusions>
+Accept when: <observable result>
+Verify: <command and expected outcome>
+Return: <changed paths, actual results, gaps>
+```
+
+Start the CLI in that checkout. Check that the worker can access the rules and ticket there. Supply their relevant text if missing or uncommitted. Stop if the checkout or scope is wrong. Resolve conflicting instructions before edits. Review the returned diff and independently run the integrated checks.
 
 ## Execution Loop
 
-1. **Build the verification lever first**: If missing, create `.l2ec/verify/` on the first thin end-to-end slice (launch, exercise key CLI/UI behavior, non-zero exit on failure, capture screenshots for visual apps) and register its single run command in `AGENTS.md`.
+1. **Build the verification lever first**: For a new project without an existing verification command, create `.l2ec/verify/` on the first thin end-to-end slice (launch, exercise key CLI/UI behavior, non-zero exit on failure, capture screenshots for visual apps) and register its single run command in `AGENTS.md`.
 2. **Code as spec**: Define real language types, schemas, and state machines first so illegal states fail compilation. Remove boilerplate and comments that restate code.
 3. **Ship vertical slices**: Build one verifiable slice at a time through the agreed public seam. Test external user-visible behavior, never internal wiring. Run verification and commit per slice; start a fresh session when switching slices.
 4. **Attack the premise**: Stuck twice under the same premise → stop, state the premise, run a minimal experiment on the premise itself. Escalate to the user only if the premise breaks or scope must change.
@@ -18,4 +35,4 @@ Turn the active ticket into working code, strict types, and an executable verifi
 
 ## Done Criterion
 
-Every automatable item in the active ticket passes in `.l2ec/verify/` (or the test/lint suite) with pointer evidence: commit SHA, exit code, passing test count, and screenshot paths when visual.
+Every automatable acceptance criterion passes in `.l2ec/verify/` (or the test/lint suite) with pointer evidence: commit SHA, exit code, passing test count, and screenshot paths when visual.
